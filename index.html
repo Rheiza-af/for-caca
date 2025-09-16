@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Cacaa ??</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            color: #333;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff4081;
+        }
+        p {
+            font-size: 1.5em;
+        }
+        .video-container {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday Cacaa! ??</h1>
+    <p>Semoga harimu menyenangkan ??</p>
+
+    <div class="video-container">
+        <video id="myVideo" width="400" controls autoplay>
+            <source src="Cacaa.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <audio id="bgMusic" autoplay>
+        <source src="glue.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const audio = document.getElementById('bgMusic');
+
+        // stop audio saat video selesai (35 detik)
+        video.addEventListener('ended', () => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+
+        // optional: jaga kalau video autoplay gak langsung jalan
+        video.addEventListener('play', () => {
+            audio.play();
+        });
+    </script>
+</body>
+</html>
